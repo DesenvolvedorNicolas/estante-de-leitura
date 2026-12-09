@@ -1,0 +1,10 @@
+{
+  "name": "estante-de-leituras",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CRUD de livros com Node.js, Neon PostgreSQL e frontend em HTML/CSS/JS",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}

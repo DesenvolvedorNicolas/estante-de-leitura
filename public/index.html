@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Estante de Leituras</title>
+  <meta name="description" content="Organize os livros que você quer ler, está lendo e já leu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>📚 Estante de Leituras</h1>
+      <p>Organize o que você quer ler, está lendo e já leu.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="painel" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Adicionar livro</h2>
+      <form id="form-livro" novalidate>
+        <input type="hidden" id="livro-id" />
+
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" maxlength="200" required placeholder="Ex.: Dom Casmurro" />
+        </div>
+
+        <div class="campo">
+          <label for="autor">Autor</label>
+          <input type="text" id="autor" maxlength="200" required placeholder="Ex.: Machado de Assis" />
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="quero_ler">Quero ler</option>
+              <option value="lendo">Lendo</option>
+              <option value="lido">Lido</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="nota">Nota</label>
+            <select id="nota">
+              <option value="0">Sem nota</option>
+              <option value="1">★ 1</option>
+              <option value="2">★★ 2</option>
+              <option value="3">★★★ 3</option>
+              <option value="4">★★★★ 4</option>
+              <option value="5">★★★★★ 5</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="erro-form" class="erro" role="alert" hidden></p>
+
+        <div class="acoes">
+          <button type="submit" class="btn primario" id="btn-salvar">Adicionar</button>
+          <button type="button" class="btn" id="btn-cancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-lista">
+      <div class="cabecalho-lista">
+        <h2 id="titulo-lista">Meus livros <span id="contador" class="contador">0</span></h2>
+        <div class="filtros" role="group" aria-label="Filtrar por status">
+          <button class="filtro ativo" data-filtro="todos">Todos</button>
+          <button class="filtro" data-filtro="quero_ler">Quero ler</button>
+          <button class="filtro" data-filtro="lendo">Lendo</button>
+          <button class="filtro" data-filtro="lido">Lidos</button>
+        </div>
+      </div>
+
+      <p id="mensagem" class="mensagem" aria-live="polite">Carregando…</p>
+      <ul id="lista" class="lista"></ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Projeto com Node.js + Neon PostgreSQL, publicado na Vercel.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
